@@ -13,3 +13,38 @@ git clone https://github.com/qiniu/c-sdk
 ```
 sudo apt-get install libcurl4-openssl-dev
 ```
+
+3. 编写Makefile文件并构建静态库
+
+```
+INCLUDE_PATH=-Ibase64 -IcJSON -Iqiniu
+
+SOURCE_FILES=\
+    b64/b64.c\
+    b64/urlsafe_b64.c\
+    cJSON/cJSON.c\
+    qiniu/auth_mac.c\
+    qiniu/base.c\
+    qiniu/base_io.c\
+    qiniu/cdn.c\
+    qiniu/conf.c\
+    qiniu/fop.c\
+    qiniu/http.c\
+    qiniu/io.c\
+    qiniu/macro.h\
+    qiniu/qetag.c\
+    qiniu/reader.c\
+    qiniu/region.c\
+    qiniu/resumable_io.c\
+    qiniu/rs.c\
+    qiniu/tm.c\
+
+
+all: $(SOURCE_FILES)
+	gcc -g -c $^ $(INCLUDE_PATH) -lcurl -lcrypto -lssl -lm
+```
+上面的Makefile是把所有代码编译为`.o`目标文件，然后我们可以使用工具`ar`打包为静态库。
+
+```
+ar rcs libqiniu.a *.o
+```
