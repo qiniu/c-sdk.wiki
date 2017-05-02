@@ -54,3 +54,32 @@ ar rcs libqiniu.a *.o
 ```
 gcc -shared -o libqiniu.so *.o  -lcurl -lcrypto -lssl -lm
 ```
+
+6. 最终得到的构建完毕的发布包：
+
+```
+.
+├── include
+│   ├── b64
+│   │   ├── b64.h
+│   │   └── urlsafe_b64.h
+│   ├── cJSON
+│   │   └── cJSON.h
+│   └── qiniu
+│       ├── base.h
+│       ├── cdn.h
+│       ├── conf.h
+│       ├── fop.h
+│       ├── http.h
+│       ├── io.h
+│       ├── macro.h
+│       ├── qetag.h
+│       ├── reader.h
+│       ├── region.h
+│       ├── resumable_io.h
+│       ├── rs.h
+│       └── tm.h
+└── lib
+    ├── libqiniu.a
+    └── libqiniu.so
+```
