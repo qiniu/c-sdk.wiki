@@ -51,47 +51,54 @@ SOURCE_FILES=\
     qiniu/fop.c\
     qiniu/http.c\
     qiniu/io.c\
-    qiniu/macro.h\
     qiniu/qetag.c\
     qiniu/reader.c\
-    qiniu/region.c\
     qiniu/resumable_io.c\
     qiniu/rs.c\
-    qiniu/tm.c\
+    qiniu/rsf.c\
+    qiniu/tm.c
 
 
 all: $(SOURCE_FILES)
 	gcc -g -c -fPIC $^ $(INCLUDE_PATH) -lcurl -lcrypto -lssl -lm
 	ar rcs libqiniu.a *.o
-	mv libqiniu.a publish/lib
+	mkdir -p publish/lib/
+	mkdir -p publish/include/qiniu/
+	mkdir -p publish/include/cJSON/
+	mkdir -p publish/include/b64/
+	cp b64/b64.h b64/urlsafe_b64.h publish/include/b64/
+	cp cJSON/CJSON.h publish/include/cJSON/
+	cp qiniu/*.h publish/include/qiniu/
+	mv libqiniu.a publish/lib/
 	gcc -shared -o libqiniu.so *.o $(LINK_PATH) -lcurl -lcrypto -lssl -lm
 	rm *.o
-	mv libqiniu.so publish/lib
+	mv libqiniu.so publish/lib/
 ```
 
 4. 最终得到的构建完毕的发布包：
 
 ```
-.
+publish
 ├── include
 │   ├── b64
 │   │   ├── b64.h
 │   │   └── urlsafe_b64.h
 │   ├── cJSON
-│   │   └── cJSON.h
+│   │   └── CJSON.h
 │   └── qiniu
 │       ├── base.h
 │       ├── cdn.h
 │       ├── conf.h
+│       ├── emu_posix.h
 │       ├── fop.h
 │       ├── http.h
 │       ├── io.h
 │       ├── macro.h
 │       ├── qetag.h
 │       ├── reader.h
-│       ├── region.h
 │       ├── resumable_io.h
 │       ├── rs.h
+│       ├── rsf.h
 │       └── tm.h
 └── lib
     ├── libqiniu.a
