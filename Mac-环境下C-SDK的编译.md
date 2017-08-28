@@ -36,7 +36,7 @@ $ brew list openssl
 在项目根目录下创建`publish`文件夹，先把各个头文件拷贝过去。
 
 ```
-INCLUDE_PATH=-Ibase64 -IcJSON -Iqiniu -I/usr/local/Cellar/openssl/1.0.2k/include
+INCLUDE_PATH=-Ib64 -IcJSON -Iqiniu -I/usr/local/Cellar/openssl/1.0.2k/include
 LINK_PATH=-L/usr/local/Cellar/openssl/1.0.2k/lib
 
 SOURCE_FILES=\
