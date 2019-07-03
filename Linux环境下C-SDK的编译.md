@@ -32,7 +32,6 @@ SOURCE_FILES=\
     qiniu/macro.h\
     qiniu/qetag.c\
     qiniu/reader.c\
-    qiniu/region.c\
     qiniu/resumable_io.c\
     qiniu/rs.c\
     qiniu/tm.c\
