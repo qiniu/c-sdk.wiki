@@ -1,17 +1,36 @@
-本指南使用 Visual Studio 2017 Community 的版本。操作系统 Windows 10。
+本指南使用 Visual Studio 2019 Community 的版本。操作系统 Windows 10 64位。
 
-首先我们把下面两个项目 clone 到本地。
+1. 下载代码到本地
 
-```
+```bash
 git clone https://github.com/qiniu/c-sdk.git
-git clone https://github.com/qiniu/c-sdk-wdeps.git
 ```
-![git-clone](http://devtools.qiniu.com/c-sdk-git-clone-projects.png)
 
-上面是 c-sdk 的源码，下面是 c-sdk 编译需要的依赖库，包括 openssl 和 libcurl 两个库。这两个库如果你自己能找到也可以用自己的。
+2. 该项目依赖库 `curl` 和 `openssl` 库，当然也需要保证构建工具已经被安装
 
-然后打开 qiniu/qiniu.sln 文件，注意设置其中的系统SDK的 Include 和 Lib 目录。
+```bash
+vcpkg.exe install openssl
+vcpkg.exe install curl
+choco.exe install cmake
+```
 
-![include-lib](http://devtools.qiniu.com/c-sdk-add-windows-sdk-include-library-path.png)
+3. 执行 CMAKE 构建脚本
 
-然后编译即可。
+```bash
+cmake -DCURL_ROOT=<VCPKG PATH>\installed\<VCPKG TRIPLET>\ -DOPENSSL_ROOT_DIR=<VCPKG PATH>\installed\<VCPKG TRIPLET>\ -S . -B build
+```
+
+该命令将在 build 目录下自动创建 qiniu.sln 文件，使用 Visual Studio 打开该文件然后构建即可。或者也可以直接使用以下命令构建所有库文件和可执行文件
+
+```bash
+cmake --build build --config Release
+```
+
+4. 最终得到的构建完毕的发布包：
+
+```
+build/
+└── Release/
+    ├── qiniu.dll
+    └── qiniu_static.lib
+```
