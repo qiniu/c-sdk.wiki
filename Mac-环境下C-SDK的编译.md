@@ -13,7 +13,7 @@ brew install curl openssl cmake
 3. 执行 CMAKE 构建脚本
 
 ```bash
-cmake -DOPENSSL_ROOT_DIR="$(brew --prefix)/opt/openssl/" -S . -B build
+cmake -DOPENSSL_ROOT_DIR="$(brew --prefix)/opt/openssl/" -DCMAKE_BUILD_TYPE=RELEASE -S . -B build
 cmake --build build
 mkdir -p publish/lib/
 mkdir -p publish/include/qiniu/
