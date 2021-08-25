@@ -17,12 +17,47 @@ sudo apt-get install -y libcurl4-openssl-dev build-essential cmake
 ```bash
 cmake -S . -B build
 cmake --build build
+mkdir -p publish/lib/
+mkdir -p publish/include/qiniu/
+mkdir -p publish/include/cJSON/
+mkdir -p publish/include/b64/
+cp b64/b64.h b64/urlsafe_b64.h publish/include/b64/
+cp cJSON/cJSON.h publish/include/cJSON/
+cp qiniu/*.h publish/include/qiniu/
+cp build/libqiniu_static.a publish/lib/
+cp build/libqiniu.so publish/lib/
 ```
 
 4. 最终得到的构建完毕的发布包：
 
 ```
-└── build
-    ├── libqiniu_static.a
-    └── libqiniu.so
+publish/
+├── include
+│   ├── b64
+│   │   ├── b64.h
+│   │   └── urlsafe_b64.h
+│   ├── cJSON
+│   │   └── cJSON.h
+│   └── qiniu
+│       ├── base.h
+│       ├── cdn.h
+│       ├── conf.h
+│       ├── emu_posix.h
+│       ├── fop.h
+│       ├── http.h
+│       ├── io.h
+│       ├── macro.h
+│       ├── multipart_upload.h
+│       ├── qetag.h
+│       ├── reader.h
+│       ├── recorder.h
+│       ├── recorder_key.h
+│       ├── recorder_utils.h
+│       ├── resumable_io.h
+│       ├── rsf.h
+│       ├── rs.h
+│       └── tm.h
+└── lib
+    ├── libqiniu.so
+    └── libqiniu_static.a
 ```
