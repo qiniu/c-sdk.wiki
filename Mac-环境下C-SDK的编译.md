@@ -14,8 +14,8 @@ brew install curl openssl cmake
 
 ```bash
 cmake -DOPENSSL_ROOT_DIR="$(brew --prefix)/opt/openssl/" -DCMAKE_BUILD_TYPE=RELEASE -S . -B build
-# 准备发布包
 cmake --build build
+# 准备发布包
 mkdir -p publish/lib/
 mkdir -p publish/include/qiniu/
 mkdir -p publish/include/cJSON/
