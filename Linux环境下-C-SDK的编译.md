@@ -12,7 +12,7 @@ git clone https://github.com/qiniu/c-sdk.git
 sudo apt-get install -y libcurl4-openssl-dev build-essential cmake
 ```
 
-3. 执行 CMAKE 构建脚本
+3. 执行 CMAKE 构建脚本（CMAKE 版本 >= 3.13.0）
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RELEASE
