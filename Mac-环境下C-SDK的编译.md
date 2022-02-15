@@ -10,7 +10,7 @@ git clone https://github.com/qiniu/c-sdk.git
 brew install curl openssl cmake
 ```
 
-3. 执行 CMAKE 构建脚本
+3. 执行 CMAKE 构建脚本（CMAKE 版本 >= 3.13.0）
 
 ```bash
 cmake -DOPENSSL_ROOT_DIR="$(brew --prefix)/opt/openssl/" -DCMAKE_BUILD_TYPE=RELEASE -S . -B build
