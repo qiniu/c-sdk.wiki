@@ -16,7 +16,7 @@ sudo apt-get install -y libcurl4-openssl-dev build-essential cmake
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=RELEASE
-cmake --build build
+cmake --build build -j $(nproc)
 # 准备发布包
 mkdir -p publish/lib/
 mkdir -p publish/include/qiniu/
