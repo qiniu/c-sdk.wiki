@@ -11,7 +11,6 @@ git clone https://github.com/qiniu/c-sdk.git
 ```bash
 vcpkg.exe install openssl
 vcpkg.exe install curl
-winget install -e --id Kitware.CMake
 ```
 
 3. 执行 CMAKE 构建脚本
