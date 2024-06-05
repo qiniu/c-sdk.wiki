@@ -17,7 +17,7 @@ winget install -e --id Kitware.CMake
 3. 执行 CMAKE 构建脚本
 
 ```bash
-cmake -DCURL_ROOT=<VCPKG PATH>\installed\<VCPKG TRIPLET>\ -DOPENSSL_ROOT_DIR=<VCPKG PATH>\installed\<VCPKG TRIPLET>\ -D CMAKE_BUILD_TYPE=Release -S . -B build
+cmake -DCURL_INCLUDE_DIR=<VCPKG PATH>\installed\<VCPKG TRIPLET>\include\ -DCURL_LIBRARY=<VCPKG PATH>\installed\<VCPKG TRIPLET>\lib\libcurl.lib -DOPENSSL_ROOT_DIR=<VCPKG PATH>\installed\<VCPKG TRIPLET>\ -D CMAKE_BUILD_TYPE=Release -S . -B build
 ```
 
 该命令将在 build 目录下自动创建 qiniu.sln 文件，使用 Visual Studio 打开该文件然后构建即可。或者也可以直接使用以下命令构建所有库文件和可执行文件
